@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Mahasiswa Lengkap</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Absensi Mahasiswa</h1>
+        
+        <!-- Toggle Dark Mode -->
+        <button id="darkModeToggle" class="toggle-btn">Toggle Dark Mode</button>
+        
+        <!-- Form Tambah Mahasiswa -->
+        <section class="add-student">
+            <h2>Tambah/Edit Mahasiswa</h2>
+            <form id="addForm">
+                <input type="text" id="nim" placeholder="NIM (angka, e.g., 123456)" required pattern="\d+">
+                <input type="text" id="name" placeholder="Nama Mahasiswa (min 3 huruf)" required minlength="3">
+                <button type="submit">Tambah/Update</button>
+            </form>
+        </section>
+        
+        <!-- Pilih Tanggal Absen -->
+        <section class="date-select">
+            <h2>Pilih Tanggal Absen</h2>
+            <input type="date" id="selectedDate" required>
+            <button id="loadDate">Muat Absen Hari Ini</button>
+        </section>
+        
+        <!-- Pencarian -->
+        <section class="search">
+            <input type="text" id="searchInput" placeholder="Cari NIM atau Nama...">
+        </section>
+        
+        <!-- Tabel Absensi -->
+        <section class="attendance-table">
+            <h2>Daftar Absensi</h2>
+            <table id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th data-sort="nim">NIM &#x25B2;</th>
+                        <th data-sort="name">Nama &#x25B2;</th>
+                        <th data-sort="status">Status Absensi &#x25B2;</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data dinamis -->
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Ringkasan -->
+        <section class="summary">
+            <h2>Ringkasan Absensi</h2>
+            <div id="summaryContent"></div>
+        </section>
+        
+        <!-- Tombol Export & Reset -->
+        <button id="exportCSV" class="export-btn">Export ke CSV</button>
+        <button id="resetData" class="reset-btn">Reset Semua Data</button>
+    </div>
+    
+    <!-- Modal untuk Riwayat/Edit -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+            <button id="modalSave" class="save-btn">Simpan</button>
+        </div>
+    </div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
